@@ -1,0 +1,20 @@
+app:
+  title: "ESCO Talent Intelligence Platform"
+  version: "0.1.0"
+
+# Graph backend configuration - "networkx" for in-process graph, "neo4j" for external DB
+graph_backend: "networkx"
+
+# Path to the ESCO CSV directory (absolute Windows path)
+esco_dataset_path: "D:/ESCO dataset - v1.2.1 - classification - en - csv"
+
+# LLM configuration - model name; API key is resolved from OPENAI_API_KEY environment variable at runtime
+llm_model: "gpt-4o-mini"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

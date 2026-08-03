@@ -1,0 +1,168 @@
+# ============================================================
+#  .gitignore — job_map (FastAPI · Celery · Redis · OpenAI)
+# ============================================================
+
+# ----------------------------------------------------------
+# SECRETS & ENVIRONMENT
+# ----------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# ----------------------------------------------------------
+# PYTHON
+# ----------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+.pyre/
+
+# ----------------------------------------------------------
+# FASTAPI / UVICORN
+# ----------------------------------------------------------
+*.pid
+
+# ----------------------------------------------------------
+# CELERY
+# ----------------------------------------------------------
+celerybeat-schedule
+celerybeat.pid
+celerybeat-schedule.db
+
+# ----------------------------------------------------------
+# DATA & UPLOADS (keep folder structure, ignore content)
+# ----------------------------------------------------------
+data/jobs/*
+data/resumes/*
+!data/jobs/.gitkeep
+!data/resumes/.gitkeep
+
+# Large dataset / model files
+*.csv
+*.json
+*.jsonl
+*.parquet
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.bin
+*.pt
+*.onnx
+
+# ----------------------------------------------------------
+# LOGS
+# ----------------------------------------------------------
+logs/
+*.log
+*.log.*
+
+# ----------------------------------------------------------
+# OS / EDITOR ARTIFACTS
+# ----------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains / PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# ----------------------------------------------------------
+# DOCKER
+# ----------------------------------------------------------
+.dockerignore
+
+# ----------------------------------------------------------
+# MISCELLANEOUS
+# ----------------------------------------------------------
+*.bak
+*.tmp
+*.swp
+*.swo
+.agents/
+.system_generated/
+*.metadata.json

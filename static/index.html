@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMap — ESCO Talent Intelligence Platform</title>
+  <meta name="description" content="Enterprise-grade AI-powered talent matching using ESCO skill taxonomy and knowledge graph traversal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-text">JobMap</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="jobs" id="nav-jobs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Job Descriptions
+      </a>
+      <a href="#" class="nav-item" data-section="resumes" id="nav-resumes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Resumes
+      </a>
+      <a href="#" class="nav-item" data-section="scoring" id="nav-scoring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Scoring
+      </a>
+      <a href="#" class="nav-item" data-section="graph" id="nav-graph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Skill Graph
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="health-badge" id="health-badge">
+        <span class="health-dot"></span>
+        <span id="health-text">Checking…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <p class="page-sub" id="page-sub">ESCO Talent Intelligence Platform</p>
+      </div>
+      <div class="topbar-right">
+        <a href="/docs" target="_blank" class="btn btn-ghost">API Docs ↗</a>
+        <button class="btn btn-primary" id="global-action-btn">Upload Job</button>
+      </div>
+    </header>
+
+    <!-- ── SECTION: Dashboard ── -->
+    <section class="section active" id="section-dashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div>
+            <div class="stat-value" id="stat-jobs">–</div>
+            <div class="stat-label">Jobs Indexed</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div>
+            <div class="stat-value" id="stat-resumes">–</div>
+            <div class="stat-label">Candidates</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+          <div>
+            <div class="stat-value" id="stat-backend">–</div>
+            <div class="stat-label">Graph Backend</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div>
+            <div class="stat-value" id="stat-runs">0</div>
+            <div class="stat-label">Scoring Runs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="quick-actions">
+            <button class="qa-btn" onclick="goTo('jobs')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Upload Job Description
+            </button>
+            <button class="qa-btn" onclick="goTo('resumes')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Upload Resumes
+            </button>
+            <button class="qa-btn" onclick="goTo('scoring')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Run Scoring
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Activity Log</h2></div>
+          <div class="activity-log" id="activity-log">
+            <div class="log-empty">No activity yet. Upload a job or resume to begin.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Jobs ── -->
+    <section class="section" id="section-jobs">
+      <div class="card upload-card">
+        <div class="card-header">
+          <h2>Upload Job Description</h2>
+          <p class="card-sub">Supported formats: PDF, DOCX</p>
+        </div>
+        <div class="drop-zone" id="job-drop-zone">
+          <input type="file" id="job-file-input" accept=".pdf,.docx" hidden />
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="drop-title">Drag & drop your JD here</p>
+          <p class="drop-sub">or <span class="drop-link" id="job-browse-btn">browse file</span></p>
+        </div>
+        <button class="btn btn-primary btn-wide" id="job-upload-btn" disabled>Upload & Ingest</button>
+        <div class="upload-status" id="job-upload-status"></div>
+      </div>
+
+      <div class="card" id="jobs-list-card">
+        <div class="card-header"><h2>Indexed Jobs</h2></div>
+        <div class="empty-state" id="jobs-empty">No jobs uploaded yet.</div>
+        <div class="list-container" id="jobs-list"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Resumes ── -->
+    <section class="section" id="section-resumes">
+      <div class="card upload-card">
+        <div class="card-header">
+          <h2>Upload Resumes</h2>
+          <p class="card-sub">Multiple files supported (PDF / DOCX)</p>
+        </div>
+        <div class="drop-zone" id="resume-drop-zone">
+          <input type="file" id="resume-file-input" accept=".pdf,.docx" multiple hidden />
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <p class="drop-title">Drag & drop resumes here</p>
+          <p class="drop-sub">or <span class="drop-link" id="resume-browse-btn">browse files</span></p>
+        </div>
+        <div class="file-queue" id="resume-file-queue"></div>
+        <button class="btn btn-primary btn-wide" id="resume-upload-btn" disabled>Upload & Ingest All</button>
+        <div class="upload-status" id="resume-upload-status"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Candidate Pool</h2></div>
+        <div class="empty-state" id="resumes-empty">No resumes uploaded yet.</div>
+        <div class="list-container" id="resumes-list"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Scoring ── -->
+    <section class="section" id="section-scoring">
+      <div class="card">
+        <div class="card-header">
+          <h2>Run Candidate Scoring</h2>
+          <p class="card-sub">Select a job and run graph-based matching across all uploaded resumes</p>
+        </div>
+        <div class="scoring-controls">
+          <div class="field-group">
+            <label class="field-label" for="scoring-job-select">Select Job</label>
+            <select class="field-select" id="scoring-job-select">
+              <option value="">— choose a job —</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="run-scoring-btn" disabled>
+            <span id="scoring-btn-text">Run Scoring</span>
+            <div class="spinner" id="scoring-spinner" style="display:none"></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="card" id="results-card" style="display:none">
+        <div class="card-header">
+          <h2>Ranked Candidates</h2>
+          <span class="badge" id="results-count-badge">0 candidates</span>
+        </div>
+        <div class="results-table-wrap">
+          <table class="results-table" id="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Candidate ID</th>
+                <th>Match Score</th>
+                <th>Graph Distance</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Explanation panel -->
+      <div class="card explain-card" id="explain-card" style="display:none">
+        <div class="card-header">
+          <h2>Match Explanation</h2>
+          <button class="btn-icon" id="close-explain-btn">✕</button>
+        </div>
+        <div class="explain-content" id="explain-content"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION: Skill Graph (visual) ── -->
+    <section class="section" id="section-graph">
+      <div class="card" style="flex:1">
+        <div class="card-header">
+          <h2>ESCO Skill Graph</h2>
+          <p class="card-sub">Live knowledge-graph visualization (requires data ingestion)</p>
+        </div>
+        <div class="graph-canvas-wrap">
+          <canvas id="graph-canvas"></canvas>
+          <div class="graph-overlay" id="graph-overlay">
+            <div class="graph-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <p>Upload a job and resumes,<br/>then run scoring to populate the graph view.</p>
+              <button class="btn btn-ghost" onclick="animateGraphDemo()">Preview Demo Graph</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
